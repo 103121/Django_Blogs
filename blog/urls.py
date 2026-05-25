@@ -3,6 +3,7 @@ from . import views
 
 urlpatterns = [
     path('', views.home, name='home'),
+    path('search/', views.search, name='search'),  # 新加的搜索路由
     path('blog/', views.blog_list, name='blog_list'),
     path('shuo/', views.shuo_list, name='shuo_list'),
     path('post/<int:post_id>/', views.post_detail, name='post_detail'),

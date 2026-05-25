@@ -4,6 +4,21 @@
 {% block title %}个人博客 - 首页{% endblock %}
 
 {% block content %}
+
+<!-- 搜索框 -->
+<div style="margin: 20px 0; text-align:center;">
+    <form action="{% url 'search' %}" method="get">
+        <input
+            type="text"
+            name="q"
+            placeholder="搜索博客、说说..."
+            style="width: 60%; max-width:500px; padding:8px;"
+            required
+        >
+        <button type="submit" style="padding:8px 16px;">搜索</button>
+    </form>
+</div>
+
 <div class="home-top-layout">
   <div class="home-profile">
     <div class="profile-card">

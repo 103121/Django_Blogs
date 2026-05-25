@@ -10,6 +10,9 @@ from django.contrib.auth.forms import PasswordChangeForm
 from .decorators import admin_required
 import re
 
+#新加
+from django.db.models import Q
+
 
 def get_admin_user():
     return User.objects.filter(is_admin_user=True).first()
@@ -284,4 +287,18 @@ def profile_edit(request):
     return render(request, 'profile_edit.html', {
         'form': profile_form,
         'password_form': password_form,
+    })
+
+
+# 新加搜索功能，同时搜索博客 + 说说
+def search(request):
+    keyword = request.GET.get('q', '').strip()
+    posts = []
+    if keyword:
+        posts = Post.objects.filter(
+            Q(title__icontains=keyword) | Q(content__icontains=keyword)
+        ).order_by('-created_at') 
+    return render(request, 'search.html', {
+        'keyword': keyword,
+        'posts': posts
     })
